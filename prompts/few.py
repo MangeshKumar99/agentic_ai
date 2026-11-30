@@ -67,6 +67,5 @@ response = client.chat.completions.create(
             "content":"What is (a+b)^2"
         }
     ],
-    temperature=0.0,
 )
 print(response.choices[0].message.content)
