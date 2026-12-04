@@ -98,4 +98,7 @@ while step!='OUTPUT':
     step = result['step']
     if step != 'OUTPUT':
         # Python dict → JSON string
-        message.append({"role":"assistant", "content":json.dumps(response_text)})
+        message.append({"role": "assistant", "content": response_text})
+        # Gemini rejects requests ending with an 'assistant' turn (400 BadRequestError).
+        # Add a follow-up 'user' prompt so the conversation alternates turns properly.
+        message.append({"role": "user", "content": "Proceed to the next step."})
