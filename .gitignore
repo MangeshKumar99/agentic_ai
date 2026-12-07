@@ -8,3 +8,6 @@ venv/
 # Python cache files
 __pycache__/
 *.py[cod]
+
+qdrant_storage/
+docker_beginner_guide_for_rag.pdf
