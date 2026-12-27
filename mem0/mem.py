@@ -4,7 +4,13 @@ from openai import OpenAI
 import os
 
 load_dotenv()
+
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+NEO4J_USERNAME = os.getenv("NEO4J_USERNAME")
+NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
+NEO4J_CONNECTION_URI = os.getenv("NEO4J_CONNECTION_URI")
+
+
 client = OpenAI(
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
     api_key=GEMINI_API_KEY
@@ -14,6 +20,15 @@ config = {
     "vector_store": {
         "provider": "qdrant",
         "config": {"host": "localhost", "port": 6333,"embedding_model_dims": 768, "collection_name": "mem0_gemini_768",},
+    },
+    "graph_store":{
+        "provider": "neo4j",
+        "config": {
+            "url": NEO4J_CONNECTION_URI,
+            "username": NEO4J_USERNAME,
+            "password": NEO4J_PASSWORD,
+            "database": NEO4J_USERNAME,
+        }
     },
     "llm": {
         "provider": "gemini",
